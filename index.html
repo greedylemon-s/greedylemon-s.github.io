@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEDI's Homepage</title>
+<style>
+  /* ===== Web 1.0 复古结构 + Claude 暖色系（陶土橙 / 奶油米白）===== */
+  :root{
+    --cream:#f0eee6;       /* 页面背景 */
+    --paper:#fbfaf7;       /* 内容表格底色 */
+    --ink:#1a1a17;         /* 正文 */
+    --link:#b5532e;        /* 未访问链接（陶土）*/
+    --visited:#8c5a45;     /* 已访问链接 */
+    --hover:#d97757;       /* hover 亮橙（Claude 主色）*/
+    --bar:#c0653f;         /* 章节标题条 */
+    --bar-text:#ffffff;
+    --up:#4f7a3f;          /* 成长/正向（暖绿）*/
+    --rule:#d6cfc2;        /* 分割线 */
+    --chrome:#e2dbcd;      /* 立体边框基色（暖米）*/
+    --dark:#262624;        /* 数码元件深底（Claude 深色）*/
+    --warmgray:#6b6256;
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    /* 奶油底 + 极淡暖色点状纹理（保留"平铺背景"的复古味）*/
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(1px 1px at 20px 30px,#e4ddcf,transparent),
+      radial-gradient(1px 1px at 95px 70px,#e8e1d3,transparent),
+      radial-gradient(1px 1px at 150px 130px,#e4ddcf,transparent);
+    background-repeat:repeat;
+    background-size:180px 180px;
+    font-family:"Times New Roman",Times,serif;
+    font-size:17px;
+    color:var(--ink);
+    padding:24px 12px;
+  }
+
+  /* 主内容框：奶白纸 + 暖米立体边 */
+  .frame{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--paper);
+    border:3px ridge var(--chrome);
+    padding:20px 26px 28px;
+  }
+
+  /* 顶部站名 */
+  .masthead{text-align:center;padding:8px 0 4px;}
+  .masthead h1{
+    font-size:46px;
+    letter-spacing:10px;
+    margin:0;
+    font-weight:bold;
+    color:var(--bar);
+    text-shadow:1px 1px 0 #efe8da, 2px 2px 0 #d8ccb8;
+  }
+  .masthead .sub{font-style:italic;font-size:18px;color:var(--warmgray);margin-top:6px;}
+
+  /* 立体分割线 */
+  hr{border:0;border-top:2px groove var(--chrome);margin:14px 0;}
+
+  /* 导航 */
+  .nav{text-align:center;font-size:18px;margin:10px 0;}
+  .nav a{margin:0 4px;}
+
+  /* 链接配色 */
+  a:link{color:var(--link);}
+  a:visited{color:var(--visited);}
+  a:hover{color:var(--hover);}
+  a{text-decoration:underline;}
+
+  /* 跑马灯（占位/施工中）— 数码风，Claude 深底 + 橙字 */
+  .ticker{
+    border:2px inset #5a544a;background:var(--dark);color:var(--hover);
+    font-family:"Courier New",monospace;font-size:14px;
+    padding:4px 0;margin:10px 0;overflow:hidden;white-space:nowrap;
+  }
+
+  /* 章节标题条 */
+  .bar{
+    background:#e3a684;color:#3a261d;
+    font-weight:bold;font-size:15px;letter-spacing:1px;
+    padding:2px 12px;margin:20px 0 10px;
+    border:1px solid #d99b7d;
+    text-transform:uppercase;
+  }
+
+  p{line-height:1.55;margin:8px 0;font-size:14px;}
+  .placeholder{color:#9a9082;font-style:italic;}
+  .lead{font-weight:bold;font-size:15px;margin:8px 0 2px;}
+  .en{color:var(--warmgray);font-size:13px;line-height:1.55;margin:3px 0 18px;
+      border-left:2px solid #e2dbcd;padding-left:12px;}
+
+  /* 投资案例表 */
+  table.portfolio{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px;}
+  .tbd{color:#bbb2a3;}
+  table.portfolio th,table.portfolio td{
+    border:1px solid #cbc2b2;padding:6px 9px;text-align:left;vertical-align:top;
+  }
+  table.portfolio th{background:#eadbcf;color:#3a322b;font-weight:bold;}
+  table.portfolio td:first-child{font-weight:bold;color:#5a2f1c;white-space:nowrap;}
+  table.portfolio tr:nth-child(even) td{background:#f3eee4;}
+  .stage{font-family:"Courier New",monospace;font-size:13px;white-space:nowrap;}
+  .up{color:var(--up);font-weight:bold;}
+  .caption{font-size:13px;color:#9a9082;font-style:italic;margin-top:6px;}
+
+  /* 教育表 */
+  table.edu{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px;}
+  table.edu td{border:1px solid #cbc2b2;padding:8px 10px;vertical-align:top;}
+  table.edu td.sch{font-weight:bold;color:#5a2f1c;width:36%;white-space:nowrap;}
+  table.edu tr:nth-child(even) td{background:#f3eee4;}
+
+  /* 联系表 */
+  .contact td{padding:3px 8px;font-size:16px;}
+
+  /* 页脚 */
+  .footer{text-align:center;margin-top:26px;font-size:13px;color:var(--warmgray);line-height:1.8;}
+  .footer p{font-size:13px;}
+  .counter{
+    display:inline-block;background:var(--dark);color:var(--hover);
+    font-family:"Courier New",monospace;font-size:15px;letter-spacing:3px;
+    padding:2px 8px;border:1px solid #5a544a;
+  }
+  .badge{
+    display:inline-block;border:1px solid #c0b8a8;background:var(--chrome);
+    font-size:11px;padding:2px 6px;margin:2px;color:#3a322b;font-family:Arial,sans-serif;
+  }
+  .construction{color:#b5532e;font-weight:bold;letter-spacing:1px;}
+</style>
+</head>
+<body>
+  <div class="frame">
+
+    <!-- 站名 -->
+    <div class="masthead">
+      <h1>KEDI</h1>
+      <div class="sub">Early-Stage Technology Investor</div>
+    </div>
+
+    <hr>
+
+    <!-- 导航 -->
+    <div class="nav">
+      [ <a href="#about">About</a> |
+        <a href="#education">Education</a> |
+        <a href="#portfolio">Portfolio</a> |
+        <a href="#approach">Approach</a> |
+        <a href="#contact">Contact</a> ]
+    </div>
+
+    <!-- 座右铭跑马灯 -->
+    <div class="ticker">
+      <marquee scrollamount="3">&#10022;&nbsp;&nbsp;持续寻找不甘心的同伴&nbsp;&nbsp;&#10022;&nbsp;&nbsp;In search of restless companions who refuse to settle&nbsp;&nbsp;&#10022;&nbsp;&nbsp;</marquee>
+    </div>
+
+    <hr>
+
+    <!-- About -->
+    <a name="about"></a>
+    <div class="bar">About Me</div>
+    <p class="lead">现任 BV 百度风投执行董事、投资委员会成员。</p>
+    <p class="en">Executive Director and Investment Committee member at Baidu Ventures.</p>
+
+    <p>高中时，我受大卫·芬奇执导、以 Facebook 创始人为原型的电影《社交网络》影响，第一次知道了 Peter Thiel 与 Mark Zuckerberg，也由此初识计算机科学、硅谷创业与风险投资。本科就读计算机专业期间，因自认编程能力欠佳，我于 2015 年转而探索人工智能——彼时投身 AI 的，往往是成绩最拔尖与最靠后的两类学生——并建立起对计算机视觉与深度学习的初步认知。</p>
+    <p class="en">The Social Network first drew me toward computer science, Silicon Valley, and venture capital. I studied CS as an undergraduate, but—an unremarkable programmer—I found my way to AI in 2015, when the field still belonged to the best and worst students in the room.</p>
+
+    <p>我的投资生涯始于小米集团战略投资部智能硬件组，师从高雪博士。高雪博士是石头科技、九号机器人、追觅科技等中国消费电子龙头的天使投资人；在小米的这段经历，让我建立起对消费电子与战略投资的初步理解。离开小米后，我加入华润集团私募股权平台，专注于新能源基础设施与数据基础设施的投资与并购，并推动数据能力在华润各事业群的落地应用，业务覆盖华润啤酒、华润置地、万象生活、华润健康、华润电力与华润微电子。</p>
+    <p class="en">I began investing at Xiaomi under Dr. Gao Xue—an early backer of Roborock, Segway-Ninebot, and Dreame—where I learned the craft of consumer electronics and strategic investment. I later moved to China Resources' PE platform, working on new-energy and data infrastructure deals across its many business groups.</p>
+
+    <p>2022 年 8 月，我加入 BV 百度风投，负责自动驾驶投资；其后四年间，在基金内部从 0 到 1 拓展了具身智能、AI4S、前沿科技等多条赛道的投资布局，助力基金入选 2025 年中国具身智能产业投资机构 TOP30。2023 年 10 月，我陪伴高继扬博士及其团队共同创立星海图；正是这段经历，让我坚定了支持中国新一代年轻创业者的决心。</p>
+    <p class="en">I joined Baidu Ventures in 2022 to invest in autonomous driving, and went on to build the fund's practice in embodied AI, AI for Science, and frontier tech from scratch. In 2023, I helped Dr. Gao Jiyang found Galaxea AI—the experience that set my conviction to back China's next generation of founders.</p>
+
+    <!-- Education -->
+    <a name="education"></a>
+    <div class="bar">Education</div>
+    <table class="edu">
+      <tr>
+        <td class="sch">University of Wisconsin–Madison</td>
+        <td>计算机科学 &amp; 应用数学 · 双学士<br><span class="placeholder">B.S. in Computer Science &amp; Applied Mathematics</span></td>
+      </tr>
+      <tr>
+        <td class="sch">Columbia University</td>
+        <td>商业分析 · 硕士<br><span class="placeholder">M.S. in Business Analytics — 哥伦比亚商学院 × 工程学院</span></td>
+      </tr>
+    </table>
+
+    <!-- Portfolio -->
+    <a name="portfolio"></a>
+    <div class="bar">Investment Portfolio</div>
+    <table class="portfolio">
+      <tr>
+        <th style="width:13%">Company</th>
+        <th style="width:8%">Entry</th>
+        <th style="width:30%">Positioning</th>
+        <th style="width:11%">Founder</th>
+        <th style="width:38%">Founder Highlight</th>
+      </tr>
+      <tr><td>星海图</td><td>首轮</td><td>中国第一家由 90 后驱动的具身智能独角兽</td><td class="founder">高继扬、赵行</td><td>前 Momenta 算法负责人 / 清华助理教授</td></tr>
+      <tr><td>简智机器人</td><td>首轮</td><td>中国第一家物理世界数据智能探索者</td><td class="founder">陈建兴</td><td>前 Momenta 工程负责人</td></tr>
+      <tr><td>奇算光启</td><td>首轮</td><td>全球光计算引领者</td><td class="founder">钟翰森</td><td>“九章”发明人 / 潘建伟团队核心成员 / 上海 AI 实验室研究员</td></tr>
+      <tr><td>九识科技</td><td>成长期</td><td>全球 L4 级 Robovan 领导者</td><td class="founder">孔旗</td><td>原京东物流首席科学家</td></tr>
+      <tr><td>Bot Auto</td><td>首轮</td><td>全球第一家 L4 货运自动驾驶商业化探索者</td><td class="founder">侯晓迪</td><td>前图森未来创始人</td></tr>
+      <tr><td>See Space</td><td>第二轮</td><td>中国第一家全栈 AI for Space 基础设施建设者</td><td class="founder">单羿</td><td>前 AMD 全球副总裁 / 深鉴科技 CTO</td></tr>
+      <tr><td>有鹿机器人</td><td>成长期</td><td>全球 L4 级清洁机器人领导者</td><td class="founder">陈俊波</td><td>前达摩院自动驾驶总经理</td></tr>
+      <tr><td>维他动力</td><td>首轮</td><td>中国第一家消费级具身智能产品探索者</td><td class="founder">余轶南</td><td>前地平线副总裁</td></tr>
+      <tr><td>无界动力</td><td>首轮</td><td>中国第一家具身智能在工业场景探索者</td><td class="founder">张玉峰</td><td>前地平线副总裁</td></tr>
+      <tr><td>深朴智能</td><td>首轮</td><td>中国第一家具身智能在商用场景探索者</td><td class="founder">李晓飞</td><td>原智行者联合创始人</td></tr>
+      <tr><td>破壳机器人</td><td>首轮</td><td>中国第一家消费级具身智能模型突破者</td><td class="founder">许华哲</td><td>前星海图联创 / 清华助理教授</td></tr>
+      <tr><td>微分智飞</td><td>第三轮</td><td>中国第一家飞行具身智能探索者</td><td class="founder">高飞</td><td>浙大长聘副教授 / 研究员 / 博导</td></tr>
+      <tr><td>日冕机器人</td><td>首轮</td><td>世界模型驱动的灵巧操作机器人</td><td class="founder">肖中阳</td><td>前蔚来世界模型负责人</td></tr>
+      <tr><td>百曜生物</td><td>首轮</td><td>中国第一家跨物种虚拟细胞探索者</td><td class="founder">李鑫</td><td>中科院研究员 / MIT 博士后</td></tr>
+      <tr><td>AINORO</td><td>第二轮</td><td>中国第一家 Embodied AI4S 自驱动实验室探索者</td><td class="founder">Chengyi Xing</td><td>Stanford 00 后</td></tr>
+      <tr><td>载合汽车</td><td>首轮</td><td>清华汽车工程系院士团队孵化的新能源重卡</td><td class="founder">张磊</td><td>清华李克强院士团队核心成员 / 清智科技创始人</td></tr>
+      <tr><td>Prompt AI</td><td>天使</td><td>UC Berkeley BAIR 实验室孵化的通用视觉智能公司</td><td class="founder">Tete Xiao、Trevor Darrell</td><td>Segment Anything 作者 / UC Berkeley 教授</td></tr>
+      <tr><td>深度原理</td><td>天使</td><td>全球领先的 AI for Chemistry 领导者</td><td class="founder">贾皓钧、段辰儒</td><td>MIT 博士</td></tr>
+      <tr><td>Sand AI</td><td>成长期</td><td>视频生成与世界模型探索者</td><td class="founder">曹越</td><td>光年之外联创 / ICCV 马尔奖得主</td></tr>
+      <tr><td>Clink</td><td>首轮</td><td>中国第一家 Agentic Payment Infra 探索者</td><td class="tbd">—</td><td class="tbd">Stealth mode</td></tr>
+      <tr><td>流澜数智</td><td>首轮</td><td>中国第一家全身操作模型与数据探索者</td><td class="tbd">—</td><td class="tbd">Stealth mode</td></tr>
+      <tr><td>拉格朗日</td><td>首轮</td><td class="tbd">Stealth mode</td><td class="tbd">—</td><td class="tbd">Stealth mode</td></tr>
+    </table>
+    <div class="caption">共 22 个已披露项目；Entry = 我的进入轮次。部分早期项目处于 stealth。</div>
+
+    <!-- Approach -->
+    <a name="approach"></a>
+    <div class="bar">Investment Approach</div>
+    <p>我注重投后赋能，深度陪伴所投企业成长。投后重点赋能的企业：</p>
+    <table class="edu" style="font-size:14px">
+      <tr><td class="sch">智冉医疗</td><td>中国侵入式脑机领导者</td></tr>
+      <tr><td class="sch">生数科技</td><td>世界模型</td></tr>
+      <tr><td class="sch">深势科技</td><td>中国 AI4S 领导者</td></tr>
+    </table>
+
+    <!-- Contact -->
+    <a name="contact"></a>
+    <div class="bar">Contact</div>
+    <table class="contact">
+      <tr><td>Email:</td><td><a href="mailto:cuikedi@163.com">cuikedi@163.com</a></td></tr>
+      <tr><td>LinkedIn:</td><td><a href="https://www.linkedin.com/in/kedi-cui-12b878115/" target="_blank" rel="noopener">linkedin.com/in/kedi-cui</a></td></tr>
+    </table>
+
+    <!-- 页脚 -->
+    <div class="footer">
+      <hr>
+      <p>
+        You are visitor number&nbsp;
+        <span class="counter">00001337</span>
+      </p>
+      <p>
+        <span class="badge">Best viewed in Netscape Navigator 4.0</span>
+        <span class="badge">800 &times; 600</span>
+        <span class="badge">Made with Notepad</span>
+      </p>
+      <p>&copy; 2026 KEDI &middot; All Rights Reserved</p>
+    </div>
+
+  </div>
+</body>
+</html>
